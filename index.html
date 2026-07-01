@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Aref+Ruqaa:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #ffe4ec;
+    --blush-2: #ffd1e0;
+    --rose: #ff8fab;
+    --rose-deep: #e85d8a;
+    --cream: #fffaf9;
+    --plum: #4a2438;
+    --gold: #f4c95d;
+    --shadow: rgba(232, 93, 138, 0.25);
+    --radius: 28px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    min-height:100vh;
+    font-family:'Cairo', sans-serif;
+    background:
+      radial-gradient(circle at 15% 20%, #ffe9f0 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, #ffd7e6 0%, transparent 50%),
+      linear-gradient(160deg, var(--cream) 0%, var(--blush) 60%, var(--blush-2) 100%);
+    color:var(--plum);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating petals background */
+  .petals{
+    position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  }
+  .petal{
+    position:absolute;
+    top:-40px;
+    font-size:22px;
+    opacity:0.55;
+    animation:fall linear infinite;
+    filter: drop-shadow(0 2px 3px rgba(232,93,138,0.15));
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:480px;
+  }
+
+  .card{
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px var(--shadow), 0 2px 8px rgba(232,93,138,0.1);
+    padding:40px 30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    animation: rise 0.6s cubic-bezier(.2,.9,.3,1.2);
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    top:-60px; right:-60px;
+    width:160px; height:160px;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+    opacity:0.35;
+    border-radius:50%;
+  }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(24px) scale(0.97); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .step{ display:none; }
+  .step.active{ display:block; }
+
+  h1.title{
+    font-family:'Aref Ruqaa', serif;
+    font-size: 30px;
+    font-weight:700;
+    color: var(--rose-deep);
+    margin-bottom:10px;
+    line-height:1.5;
+  }
+
+  .sub{
+    font-size:14px;
+    color:#8a5a6b;
+    margin-bottom:26px;
+    letter-spacing:0.3px;
+  }
+
+  .eng-sub{
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    font-size:12px;
+    color:#c98aa0;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:6px;
+  }
+
+  /* STEP 1: yes/no */
+  .btn-row{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    align-items:center;
+    margin-top:30px;
+    min-height:140px;
+    position:relative;
+  }
+
+  .btn{
+    border:none;
+    cursor:pointer;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    padding:16px 34px;
+    border-radius:50px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
+  }
+
+  .btn-yes{
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:#fff;
+    box-shadow: 0 10px 24px rgba(232,93,138,0.4);
+    width:100%;
+    max-width:280px;
+  }
+  .btn-yes:hover{ transform: translateY(-3px) scale(1.03); filter:brightness(1.05); }
+  .btn-yes:active{ transform: translateY(0) scale(0.98); }
+
+  .btn-no{
+    background: #fff;
+    color: var(--rose-deep);
+    border:2px solid var(--blush-2);
+    position:relative;
+    left:0; top:0;
+  }
+
+  /* STEP 2: food grid */
+  .food-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+    margin: 26px 0 30px;
+  }
+
+  .food-card{
+    background:#fff;
+    border:2px solid var(--blush-2);
+    border-radius:18px;
+    padding:18px 8px;
+    cursor:pointer;
+    transition: all 0.25s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .food-card .emoji{ font-size:32px; transition: transform 0.25s ease; }
+  .food-card .name{ font-size:13px; font-weight:600; color:#8a5a6b; }
+
+  .food-card:hover{ transform: translateY(-4px); border-color:var(--rose); }
+  .food-card:hover .emoji{ transform: scale(1.15) rotate(-6deg); }
+
+  .food-card.selected{
+    background: linear-gradient(135deg, var(--blush-2), var(--blush));
+    border-color: var(--rose-deep);
+    box-shadow: 0 8px 20px rgba(232,93,138,0.3);
+  }
+  .food-card.selected .name{ color:var(--rose-deep); }
+
+  /* STEP 3: time */
+  .time-wrap{
+    margin: 30px 0;
+  }
+
+  .time-display{
+    font-family:'Poppins', sans-serif;
+    font-size:44px;
+    font-weight:600;
+    color:var(--rose-deep);
+    margin-bottom:22px;
+    letter-spacing:1px;
+  }
+
+  input[type=range]{
+    -webkit-appearance:none;
+    width:100%;
+    height:8px;
+    border-radius:6px;
+    background: linear-gradient(90deg, var(--blush-2), var(--rose));
+    outline:none;
+    margin-bottom:10px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:26px; height:26px;
+    border-radius:50%;
+    background:#fff;
+    border:4px solid var(--rose-deep);
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(232,93,138,0.4);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:26px; height:26px;
+    border-radius:50%;
+    background:#fff;
+    border:4px solid var(--rose-deep);
+    cursor:pointer;
+    box-shadow:0 3px 8px rgba(232,93,138,0.4);
+  }
+
+  .time-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:#c98aa0;
+    font-family:'Poppins', sans-serif;
+  }
+
+  /* generic next btn */
+  .btn-next{
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    color:#fff;
+    border:none;
+    padding:15px 40px;
+    border-radius:50px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px rgba(232,93,138,0.35);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .btn-next:hover:not(:disabled){ transform: translateY(-3px) scale(1.03); }
+  .btn-next:disabled{ opacity:0.4; cursor:not-allowed; box-shadow:none; }
+
+  /* STEP 4: summary */
+  .celebrate{
+    font-size:60px;
+    margin-bottom:6px;
+    animation: pop 0.7s cubic-bezier(.3,1.5,.5,1);
+  }
+  @keyframes pop{
+    0%{ transform:scale(0); }
+    60%{ transform:scale(1.2); }
+    100%{ transform:scale(1); }
+  }
+
+  .summary-box{
+    background: linear-gradient(160deg, #fff 0%, var(--blush) 100%);
+    border:2px dashed var(--rose);
+    border-radius:20px;
+    padding:22px 20px;
+    margin: 22px 0 26px;
+    text-align:right;
+  }
+  .summary-line{
+    font-size:15.5px;
+    font-weight:600;
+    padding:8px 0;
+    border-bottom:1px solid rgba(232,93,138,0.15);
+    color:var(--plum);
+  }
+  .summary-line:last-child{ border-bottom:none; }
+  .summary-line b{ color: var(--rose-deep); }
+
+  .btn-whatsapp{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    background: linear-gradient(135deg, #25D366, #1ebd59);
+    color:#fff;
+    border:none;
+    padding:16px;
+    border-radius:50px;
+    font-family:'Cairo', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow: 0 10px 24px rgba(37,211,102,0.4);
+    transition: transform 0.25s ease;
+    text-decoration:none;
+  }
+  .btn-whatsapp:hover{ transform: translateY(-3px) scale(1.02); }
+  .btn-whatsapp svg{ width:22px; height:22px; fill:#fff; }
+
+  /* progress dots */
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:26px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--blush-2);
+    transition: all 0.3s ease;
+  }
+  .dot.active{ background: var(--rose-deep); width:22px; border-radius:5px; }
+
+  @media (max-width:380px){
+    .card{ padding:30px 20px; }
+    h1.title{ font-size:24px; }
+    .food-grid{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="stage">
+  <div class="card">
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+      <div class="eng-sub">a little question</div>
+      <h1 class="title">🌸 تحبي نخرج مع بعض بكرا؟ 🌸</h1>
+      <p class="sub">فكري كويس قبل ما تردي... بس الإجابة الصح واحدة بس 😉</p>
+      <div class="btn-row" id="btnRow1">
+        <button class="btn btn-yes" onclick="goToStep(2)">طبعاً موافقة! ❤️</button>
+        <button class="btn btn-no" id="noBtn">لأ 🥺</button>
+      </div>
+      <div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+      <div class="eng-sub">step two</div>
+      <h1 class="title">What are we feeling? 🍕✨</h1>
+      <p class="sub">اختاري حاجة تحبيها وهنتفق عليها سوا</p>
+      <div class="food-grid" id="foodGrid">
+        <div class="food-card" data-food="Pizza 🍕"><span class="emoji">🍕</span><span class="name">Pizza</span></div>
+        <div class="food-card" data-food="Sushi 🍣"><span class="emoji">🍣</span><span class="name">Sushi</span></div>
+        <div class="food-card" data-food="Burgers 🍔"><span class="emoji">🍔</span><span class="name">Burgers</span></div>
+        <div class="food-card" data-food="Pasta 🍝"><span class="emoji">🍝</span><span class="name">Pasta</span></div>
+        <div class="food-card" data-food="Crepe 🌯"><span class="emoji">🌯</span><span class="name">Crepe</span></div>
+        <div class="food-card" data-food="Shawarma 🥙"><span class="emoji">🥙</span><span class="name">Shawarma</span></div>
+      </div>
+      <button class="btn-next" id="foodNextBtn" disabled onclick="goToStep(3)">التالي 💕</button>
+      <div class="dots"><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- STEP 3 (time) -->
+    <div class="step" id="step3">
+      <div class="eng-sub">step three</div>
+      <h1 class="title">هنبقى فاضيين الساعة كام؟ ⏰</h1>
+      <p class="sub">حركي المؤشر لحد ما توصلي للوقت المناسب</p>
+      <div class="time-wrap">
+        <div class="time-display" id="timeDisplay">6:00 PM</div>
+        <input type="range" id="timeSlider" min="0" max="47" value="36" step="1">
+        <div class="time-labels"><span>12:00 AM</span><span>11:30 PM</span></div>
+      </div>
+      <button class="btn-next" onclick="goToStep(4)">رؤية الملخص 🌟</button>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- STEP 4 (final) -->
+    <div class="step" id="step4">
+      <div class="celebrate">🎉❤️</div>
+      <h1 class="title">YAY!! 🎉❤️</h1>
+      <p class="sub">يلا بقى ثبتي الميعاد عشان نستعد 💌</p>
+      <div class="summary-box">
+        <div class="summary-line">📌 الميعاد: <b>بكرا إن شاء الله</b></div>
+        <div class="summary-line">⏰ الساعة: <b id="sumTime">--</b></div>
+        <div class="summary-line">🍽️ هنأكل: <b id="sumFood">--</b></div>
+      </div>
+      <a class="btn-whatsapp" id="waBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.48 1.32 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.8a8.1 8.1 0 0 1 5.75 2.38 8.06 8.06 0 0 1 2.38 5.73c0 4.48-3.65 8.13-8.14 8.13a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-3.1.81.83-3.02-.19-.31a8.07 8.07 0 0 1-1.24-4.31c0-4.49 3.65-8.14 8.14-8.14M8.5 6.9c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.7 2.6 4.13 3.63.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47Z"/></svg>
+        <span>تأكيد عن طريق واتساب</span>
+      </a>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ---------- floating petals ---------- */
+  const petalEmojis = ['🌸','🌷','💮','🌺'];
+  const petalsContainer = document.getElementById('petals');
+  for(let i=0;i<16;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = Math.random()*100+'vw';
+    p.style.animationDuration = (10+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (16+Math.random()*14)+'px';
+    petalsContainer.appendChild(p);
+  }
+
+  /* ---------- step navigation ---------- */
+  function goToStep(n){
+    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    document.getElementById('step'+n).classList.add('active');
+    if(n===4){ updateSummary(); }
+  }
+
+  /* ---------- evasive "no" button ---------- */
+  const noBtn = document.getElementById('noBtn');
+  const btnRow = document.getElementById('btnRow1');
+
+  function evade(clientX, clientY){
+    const rowRect = btnRow.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    // random new position within the row bounds
+    const maxLeft = rowRect.width - btnRect.width;
+    const maxTop = rowRect.height - btnRect.height;
+    let newLeft = Math.random()*Math.max(maxLeft,0);
+    let newTop = Math.random()*Math.max(maxTop,0);
+    noBtn.style.position='absolute';
+    noBtn.style.left = newLeft+'px';
+    noBtn.style.top = newTop+'px';
+  }
+
+  function proximityCheck(e){
+    const rect = noBtn.getBoundingClientRect();
+    const cx = e.clientX ?? (e.touches && e.touches[0].clientX);
+    const cy = e.clientY ?? (e.touches && e.touches[0].clientY);
+    if(cx===undefined) return;
+    const dx = cx - (rect.left+rect.width/2);
+    const dy = cy - (rect.top+rect.height/2);
+    const dist = Math.sqrt(dx*dx+dy*dy);
+    if(dist < 90){
+      evade();
+    }
+  }
+
+  btnRow.style.position='relative';
+  document.addEventListener('mousemove', proximityCheck);
+  document.addEventListener('touchstart', proximityCheck, {passive:true});
+  noBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    evade();
+  });
+  noBtn.addEventListener('mouseenter', evade);
+
+  /* ---------- food selection ---------- */
+  let selectedFood = null;
+  const foodCards = document.querySelectorAll('.food-card');
+  const foodNextBtn = document.getElementById('foodNextBtn');
+  foodCards.forEach(card=>{
+    card.addEventListener('click', ()=>{
+      foodCards.forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedFood = card.dataset.food;
+      foodNextBtn.disabled = false;
+    });
+  });
+
+  /* ---------- time slider ---------- */
+  const slider = document.getElementById('timeSlider');
+  const timeDisplay = document.getElementById('timeDisplay');
+  let selectedTimeLabel = "6:00 PM";
+
+  function formatTime(idx){
+    const totalMinutes = idx*30;
+    let hour = Math.floor(totalMinutes/60);
+    const minute = totalMinutes%60;
+    const period = hour>=12 ? 'PM':'AM';
+    let displayHour = hour%12;
+    if(displayHour===0) displayHour=12;
+    return `${displayHour}:${minute===0?'00':minute} ${period}`;
+  }
+
+  function updateTimeDisplay(){
+    selectedTimeLabel = formatTime(parseInt(slider.value));
+    timeDisplay.textContent = selectedTimeLabel;
+  }
+  slider.addEventListener('input', updateTimeDisplay);
+  updateTimeDisplay();
+
+  /* ---------- summary + whatsapp ---------- */
+  const PHONE_NUMBER = "201151155413"; // ⚠️ غيّري الرقم ده برقمك (كود الدولة بدون +)
+
+  function updateSummary(){
+    document.getElementById('sumTime').textContent = selectedTimeLabel;
+    document.getElementById('sumFood').textContent = selectedFood || '--';
+
+    const message = `مرحباً 🌸\nموافقة على الخروج بكرا إن شاء الله!\n📌 الميعاد: بكرا إن شاء الله\n⏰ الساعة: ${selectedTimeLabel}\n🍽️ هنأكل: ${selectedFood || '--'}`;
+    const encoded = encodeURIComponent(message);
+    document.getElementById('waBtn').href = `https://wa.me/${PHONE_NUMBER}?text=${encoded}`;
+  }
+</script>
+</body>
+</html>
